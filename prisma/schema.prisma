@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://postgres:12345@localhost:5433/todo"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Task {
+  id            Int       @id @default(autoincrement())
+  title         String
+  startTime     DateTime
+  endTime       DateTime
+  priority      String
+  category      String
+  deadline      DateTime?
+  recurrence    String?
+  subtasks      Subtask[]
+  progress      Int       @default(0)
+  createdAt     DateTime  @default(now())
+}
+
+model Subtask {
+  id       Int    @id @default(autoincrement())
+  text     String
+  done     Boolean @default(false)
+  taskId   Int
+  task     Task   @relation(fields: [taskId], references: [id])
+}
+
